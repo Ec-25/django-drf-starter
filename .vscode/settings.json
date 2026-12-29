@@ -1,0 +1,14 @@
+{
+    "python.terminal.useEnvFile": true,
+
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true
+    },
+
+    "ruff.organizeImports": true,
+    "ruff.lint.run": "onSave"
+}

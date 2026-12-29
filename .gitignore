@@ -17,7 +17,8 @@ db.sqlite3
 media/
 
 # IDE
-.vscode/
+.vscode/*
+!.vscode/settings.json
 
 # Operating system
 .DS_Store
