@@ -1,0 +1,41 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Configuración del editor
+.vscode/
+
+# Variables de entorno
+.env
+.env.*
+
+# Git
+.git/
+.github/
+.gitattributes
+.gitignore
+
+# Python
+.ruff_cache/
+.mypy_cache/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Base de datos local
+*.sqlite3
+
+# Archivos temporales
+.temp/
+.temp.*
+*.log
+.DS_Store
+
+# Testing y coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Documentación local
+docs/
+README.md
