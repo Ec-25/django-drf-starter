@@ -34,3 +34,10 @@ ENABLE_ERROR_TEMPLATES = env.bool(
 )
 ENABLE_ADMIN = env.bool("ENABLE_ADMIN", default=False)
 ENABLE_API_DOCS = env.bool("ENABLE_API_DOCS", default=False)
+
+# Logging
+
+LOG_LEVEL = env("LOG_LEVEL", default="INFO")
+
+LOGGING["handlers"]["console"]["level"] = LOG_LEVEL  # noqa: F405
+LOGGING["root"]["level"] = LOG_LEVEL  # noqa: F405

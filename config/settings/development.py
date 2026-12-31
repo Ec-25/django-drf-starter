@@ -36,3 +36,26 @@ ENABLE_API_DOCS = env.bool("ENABLE_API_DOCS", default=True)
 # Email
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# Logging
+
+LOG_LEVEL = env("LOG_LEVEL", default="DEBUG")
+
+LOG_DIR = BASE_DIR / "logs"  # noqa: F405
+LOG_DIR.mkdir(exist_ok=True)
+
+LOGGING["handlers"]["console"]["level"] = LOG_LEVEL  # noqa: F405
+
+LOGGING["handlers"]["file"] = {  # noqa: F405
+    "class": "logging.handlers.TimedRotatingFileHandler",
+    "filename": LOG_DIR / "django.log",
+    "when": "midnight",
+    "interval": 1,
+    "backupCount": 30,
+    "encoding": "utf-8",
+    "formatter": "verbose",
+    "level": LOG_LEVEL,
+}
+
+LOGGING["root"]["handlers"].append("file")  # noqa: F405
+LOGGING["root"]["level"] = LOG_LEVEL  # noqa: F405
