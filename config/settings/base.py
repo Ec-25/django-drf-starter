@@ -47,6 +47,8 @@ TEMPLATES = [
     },
 ]
 
+ENABLE_ERROR_TEMPLATES = False
+
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 

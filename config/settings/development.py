@@ -26,6 +26,10 @@ DATABASES = {
 
 # Features
 
+ENABLE_ERROR_TEMPLATES = env.bool(
+    "ENABLE_ERROR_TEMPLATES",
+    default=False,
+)
 ENABLE_ADMIN = env.bool("ENABLE_ADMIN", default=True)
 ENABLE_API_DOCS = env.bool("ENABLE_API_DOCS", default=True)
 

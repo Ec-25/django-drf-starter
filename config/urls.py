@@ -9,6 +9,11 @@ urlpatterns = [
     ),
 ]
 
+handler400 = "config.handlers.bad_request"
+handler403 = "config.handlers.permission_denied"
+handler404 = "config.handlers.page_not_found"
+handler500 = "config.handlers.server_error"
+
 if settings.ENABLE_ADMIN:
     urlpatterns.append(
         path("admin/", admin.site.urls),
