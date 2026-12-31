@@ -1,10 +1,11 @@
 import environ
 
 from .base import *
+from .base import BASE_DIR, LOGGING  # Explicit imports for Ruff (F405).
 
 env = environ.Env()
 
-environ.Env.read_env(BASE_DIR / ".env")  # noqa: F405
+environ.Env.read_env(BASE_DIR / ".env")
 
 # Django
 
@@ -20,7 +21,7 @@ ALLOWED_HOSTS = env.list(
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",  # noqa: F405
+        "NAME": BASE_DIR / "db.sqlite3",
     }
 }
 
@@ -41,12 +42,12 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 LOG_LEVEL = env("LOG_LEVEL", default="DEBUG")
 
-LOG_DIR = BASE_DIR / "logs"  # noqa: F405
+LOG_DIR = BASE_DIR / "logs"
 LOG_DIR.mkdir(exist_ok=True)
 
-LOGGING["handlers"]["console"]["level"] = LOG_LEVEL  # noqa: F405
+LOGGING["handlers"]["console"]["level"] = LOG_LEVEL
 
-LOGGING["handlers"]["file"] = {  # noqa: F405
+LOGGING["handlers"]["file"] = {
     "class": "logging.handlers.TimedRotatingFileHandler",
     "filename": LOG_DIR / "django.log",
     "when": "midnight",
@@ -57,5 +58,5 @@ LOGGING["handlers"]["file"] = {  # noqa: F405
     "level": LOG_LEVEL,
 }
 
-LOGGING["root"]["handlers"].append("file")  # noqa: F405
-LOGGING["root"]["level"] = LOG_LEVEL  # noqa: F405
+LOGGING["root"]["handlers"].append("file")
+LOGGING["root"]["level"] = LOG_LEVEL

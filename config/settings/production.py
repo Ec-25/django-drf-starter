@@ -1,6 +1,7 @@
 import environ
 
 from .base import *
+from .base import LOGGING  # Explicit imports for Ruff (F405).
 
 env = environ.Env()
 
@@ -57,5 +58,5 @@ DEFAULT_FROM_EMAIL = env(
 
 LOG_LEVEL = env("LOG_LEVEL", default="INFO")
 
-LOGGING["handlers"]["console"]["level"] = LOG_LEVEL  # noqa: F405
-LOGGING["root"]["level"] = LOG_LEVEL  # noqa: F405
+LOGGING["handlers"]["console"]["level"] = LOG_LEVEL
+LOGGING["root"]["level"] = LOG_LEVEL
